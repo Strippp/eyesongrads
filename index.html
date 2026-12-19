@@ -387,23 +387,66 @@ const $=s=>document.querySelector(s);
 const eDv=id=>"https://lh3.googleusercontent.com/d/"+id+"=w640",eBig=u=>typeof u=="string"?u.replace(/=w640$/,"=w1800"):u,eSm=u=>typeof u=="string"?u.replace(/=w640$/,"=w240"):u;
 const CITIES={solo:["Solo","A"],jogja:["Jogja","A"],madiun:["Madiun","A"],ponorogo:["Ponorogo","A"],semarang:["Semarang","S"],surabaya:["Surabaya","S"]};
 const ROWS=[["Jawa Tengah &amp; DIY",["solo","jogja","semarang"]],["Jawa Timur",["madiun","ponorogo","surabaya"]]];
-const P={A:{best:350,premium:475,ultimate:550,combo:900,pc:400,cc:650,trio:550,tiny:550,large:650},
-         S:{best:375,premium:550,ultimate:650,pc:500,cc:750,trio:650,tiny:650,large:700}};
+const P={A:{"pk-solo-best":350,"pk-solo-premium":475,"pk-solo-ultimate":550,"pk-solo-combo":900,"pk-solo-pc":400,"pk-solo-cc":650,"pk-solo-trio":550,"pk-solo-tiny":550,"pk-solo-large":650,"pk-jogja-best":350,"pk-jogja-premium":475,"pk-jogja-ultimate":550,"pk-jogja-combo":900,"pk-jogja-pc":400,"pk-jogja-cc":650,"pk-jogja-trio":550,"pk-jogja-tiny":550,"pk-jogja-large":650,"pk-madiun-best":350,"pk-madiun-premium":475,"pk-madiun-ultimate":550,"pk-madiun-combo":900,"pk-madiun-pc":400,"pk-madiun-cc":650,"pk-madiun-trio":550,"pk-madiun-tiny":550,"pk-madiun-large":650,"pk-ponorogo-best":350,"pk-ponorogo-premium":475,"pk-ponorogo-ultimate":550,"pk-ponorogo-combo":900,"pk-ponorogo-pc":400,"pk-ponorogo-cc":650,"pk-ponorogo-trio":550,"pk-ponorogo-tiny":550,"pk-ponorogo-large":650},
+         S:{"pk-semarang-best":375,"pk-semarang-premium":550,"pk-semarang-ultimate":650,"pk-semarang-pc":500,"pk-semarang-cc":750,"pk-semarang-trio":650,"pk-semarang-tiny":650,"pk-semarang-large":700,"pk-surabaya-best":375,"pk-surabaya-premium":550,"pk-surabaya-ultimate":650,"pk-surabaya-pc":500,"pk-surabaya-cc":750,"pk-surabaya-trio":650,"pk-surabaya-tiny":650,"pk-surabaya-large":700}};
 const FAM="Termasuk foto dengan keluarga &amp; teman";
 const PK=[
- {k:"best",c:"single",n:"Best Single",s:"Personal &amp; family",m:60,pics:"200+",e:25,f:[FAM],img:{A:"jg-005-016",S:"sm-005-022"}},
- {k:"premium",c:"single",n:"Premium Single",s:"Durasi lebih panjang",m:90,pics:"300+",e:45,f:[FAM],img:{A:"jg-006-017",S:"sm-006-030"}},
- {k:"ultimate",c:"single",n:"Ultimate Single",s:"Explore more &amp; chill",m:120,pics:"400+",e:75,f:[FAM,"10–15 foto terbaik sudah diedit dikirim di hari-H"],hot:1,img:{A:"jg-006-018",S:"sm-004-019"}},
- {k:"combo",c:"single",n:"Combo Single (Foto &amp; Video)",s:"Personal &amp; family",m:90,pics:"300+",e:45,f:["Foto &amp; video dengan keluarga &amp; teman","1 video (30 detik – 1 menit)","1 fotografer &amp; 1 videografer"],only:"A",img:{A:"jg-007-021"}},
- {k:"pc",c:"couple",n:"Private Couple / Bestie",s:"2 graduates",m:60,pics:"200+",e:30,f:["Sesi personal &amp; couple/bestie","Tanpa sesi keluarga"],img:{A:"jg-010-027",S:"jg-010-027"}},
- {k:"cc",c:"couple",n:"Complete Couple / Bestie",s:"2 graduates + keluarga &amp; teman",m:120,pics:"400+",e:30,f:["Sesi personal &amp; couple/bestie",FAM],img:{A:"jg-009-023",S:"jg-009-023"}},
- {k:"trio",c:"group",n:"Trio Bestie",s:"3 graduates",m:90,pics:"200+",e:30,f:["Sesi grup, boleh beberapa shot personal","Tanpa sesi keluarga"],img:{A:"jg-012-042",S:"jg-012-042"}},
- {k:"tiny",c:"group",n:"Tiny Group",s:"4–5 graduates",m:90,pics:"250+",e:30,f:["Hanya sesi grup (tanpa keluarga &amp; personal)"],img:{A:"jg-013-046",S:"jg-013-046"}},
- {k:"large",c:"group",n:"Large Group",s:"6–12 graduates",m:90,pics:"250+",e:30,f:["Hanya sesi grup (tanpa keluarga &amp; personal)","Tambah Rp50.000 per orang di atas 6"],calc:1,img:{A:"jg-013-045",S:"jg-013-045"}}
-];
+ {k:"pk-solo-best",c:"single",n:"Best Single (Solo)",s:"Personal &amp; family",m:60,pics:"200+",e:25,f:[FAM],img:{A:"jg-005-016",S:"sm-005-022"}},
+ {k:"pk-solo-premium",c:"single",n:"Premium Single (Solo)",s:"Durasi lebih panjang",m:90,pics:"300+",e:45,f:[FAM],img:{A:"jg-006-017",S:"sm-006-030"}},
+ {k:"pk-solo-ultimate",c:"single",n:"Ultimate Single (Solo)",s:"Explore more &amp; chill",m:120,pics:"400+",e:75,f:[FAM,"10–15 foto terbaik sudah diedit dikirim di hari-H"],hot:1,img:{A:"jg-006-018",S:"sm-004-019"}},
+ {k:"pk-solo-combo",c:"single",n:"Combo Single (Foto &amp; Video) (Solo)",s:"Personal &amp; family",m:90,pics:"300+",e:45,f:["Foto &amp; video dengan keluarga &amp; teman","1 video (30 detik – 1 menit)","1 fotografer &amp; 1 videografer"],img:{A:"jg-007-021"}},
+ {k:"pk-solo-pc",c:"couple",n:"Private Couple / Bestie (Solo)",s:"2 graduates",m:60,pics:"200+",e:30,f:["Sesi personal &amp; couple/bestie","Tanpa sesi keluarga"],img:{A:"jg-010-027",S:"jg-010-027"}},
+ {k:"pk-solo-cc",c:"couple",n:"Complete Couple / Bestie (Solo)",s:"2 graduates + keluarga &amp; teman",m:120,pics:"400+",e:30,f:["Sesi personal &amp; couple/bestie",FAM],img:{A:"jg-009-023",S:"jg-009-023"}},
+ {k:"pk-solo-trio",c:"group",n:"Trio Bestie (Solo)",s:"3 graduates",m:90,pics:"200+",e:30,f:["Sesi grup, boleh beberapa shot personal","Tanpa sesi keluarga"],img:{A:"jg-012-042",S:"jg-012-042"}},
+ {k:"pk-solo-tiny",c:"group",n:"Tiny Group (Solo)",s:"4–5 graduates",m:90,pics:"250+",e:30,f:["Hanya sesi grup (tanpa keluarga &amp; personal)"],img:{A:"jg-013-046",S:"jg-013-046"}},
+ {k:"pk-solo-large",c:"group",n:"Large Group (Solo)",s:"6–12 graduates",m:90,pics:"250+",e:30,f:["Hanya sesi grup (tanpa keluarga &amp; personal)","Tambah Rp50.000 per orang di atas 6"],calc:1,img:{A:"jg-013-045",S:"jg-013-045"}},
+ {k:"pk-jogja-best",c:"single",n:"Best Single (Jogja)",s:"Personal &amp; family",m:60,pics:"200+",e:25,f:[FAM],img:{A:"jg-005-016",S:"sm-005-022"}},
+ {k:"pk-jogja-premium",c:"single",n:"Premium Single (Jogja)",s:"Durasi lebih panjang",m:90,pics:"300+",e:45,f:[FAM],img:{A:"jg-006-017",S:"sm-006-030"}},
+ {k:"pk-jogja-ultimate",c:"single",n:"Ultimate Single (Jogja)",s:"Explore more &amp; chill",m:120,pics:"400+",e:75,f:[FAM,"10–15 foto terbaik sudah diedit dikirim di hari-H"],hot:1,img:{A:"jg-006-018",S:"sm-004-019"}},
+ {k:"pk-jogja-combo",c:"single",n:"Combo Single (Foto &amp; Video) (Jogja)",s:"Personal &amp; family",m:90,pics:"300+",e:45,f:["Foto &amp; video dengan keluarga &amp; teman","1 video (30 detik – 1 menit)","1 fotografer &amp; 1 videografer"],img:{A:"jg-007-021"}},
+ {k:"pk-jogja-pc",c:"couple",n:"Private Couple / Bestie (Jogja)",s:"2 graduates",m:60,pics:"200+",e:30,f:["Sesi personal &amp; couple/bestie","Tanpa sesi keluarga"],img:{A:"jg-010-027",S:"jg-010-027"}},
+ {k:"pk-jogja-cc",c:"couple",n:"Complete Couple / Bestie (Jogja)",s:"2 graduates + keluarga &amp; teman",m:120,pics:"400+",e:30,f:["Sesi personal &amp; couple/bestie",FAM],img:{A:"jg-009-023",S:"jg-009-023"}},
+ {k:"pk-jogja-trio",c:"group",n:"Trio Bestie (Jogja)",s:"3 graduates",m:90,pics:"200+",e:30,f:["Sesi grup, boleh beberapa shot personal","Tanpa sesi keluarga"],img:{A:"jg-012-042",S:"jg-012-042"}},
+ {k:"pk-jogja-tiny",c:"group",n:"Tiny Group (Jogja)",s:"4–5 graduates",m:90,pics:"250+",e:30,f:["Hanya sesi grup (tanpa keluarga &amp; personal)"],img:{A:"jg-013-046",S:"jg-013-046"}},
+ {k:"pk-jogja-large",c:"group",n:"Large Group (Jogja)",s:"6–12 graduates",m:90,pics:"250+",e:30,f:["Hanya sesi grup (tanpa keluarga &amp; personal)","Tambah Rp50.000 per orang di atas 6"],calc:1,img:{A:"jg-013-045",S:"jg-013-045"}},
+ {k:"pk-madiun-best",c:"single",n:"Best Single (Madiun)",s:"Personal &amp; family",m:60,pics:"200+",e:25,f:[FAM],img:{A:"jg-005-016",S:"sm-005-022"}},
+ {k:"pk-madiun-premium",c:"single",n:"Premium Single (Madiun)",s:"Durasi lebih panjang",m:90,pics:"300+",e:45,f:[FAM],img:{A:"jg-006-017",S:"sm-006-030"}},
+ {k:"pk-madiun-ultimate",c:"single",n:"Ultimate Single (Madiun)",s:"Explore more &amp; chill",m:120,pics:"400+",e:75,f:[FAM,"10–15 foto terbaik sudah diedit dikirim di hari-H"],hot:1,img:{A:"jg-006-018",S:"sm-004-019"}},
+ {k:"pk-madiun-combo",c:"single",n:"Combo Single (Foto &amp; Video) (Madiun)",s:"Personal &amp; family",m:90,pics:"300+",e:45,f:["Foto &amp; video dengan keluarga &amp; teman","1 video (30 detik – 1 menit)","1 fotografer &amp; 1 videografer"],img:{A:"jg-007-021"}},
+ {k:"pk-madiun-pc",c:"couple",n:"Private Couple / Bestie (Madiun)",s:"2 graduates",m:60,pics:"200+",e:30,f:["Sesi personal &amp; couple/bestie","Tanpa sesi keluarga"],img:{A:"jg-010-027",S:"jg-010-027"}},
+ {k:"pk-madiun-cc",c:"couple",n:"Complete Couple / Bestie (Madiun)",s:"2 graduates + keluarga &amp; teman",m:120,pics:"400+",e:30,f:["Sesi personal &amp; couple/bestie",FAM],img:{A:"jg-009-023",S:"jg-009-023"}},
+ {k:"pk-madiun-trio",c:"group",n:"Trio Bestie (Madiun)",s:"3 graduates",m:90,pics:"200+",e:30,f:["Sesi grup, boleh beberapa shot personal","Tanpa sesi keluarga"],img:{A:"jg-012-042",S:"jg-012-042"}},
+ {k:"pk-madiun-tiny",c:"group",n:"Tiny Group (Madiun)",s:"4–5 graduates",m:90,pics:"250+",e:30,f:["Hanya sesi grup (tanpa keluarga &amp; personal)"],img:{A:"jg-013-046",S:"jg-013-046"}},
+ {k:"pk-madiun-large",c:"group",n:"Large Group (Madiun)",s:"6–12 graduates",m:90,pics:"250+",e:30,f:["Hanya sesi grup (tanpa keluarga &amp; personal)","Tambah Rp50.000 per orang di atas 6"],calc:1,img:{A:"jg-013-045",S:"jg-013-045"}},
+ {k:"pk-ponorogo-best",c:"single",n:"Best Single (Ponorogo)",s:"Personal &amp; family",m:60,pics:"200+",e:25,f:[FAM],img:{A:"jg-005-016",S:"sm-005-022"}},
+ {k:"pk-ponorogo-premium",c:"single",n:"Premium Single (Ponorogo)",s:"Durasi lebih panjang",m:90,pics:"300+",e:45,f:[FAM],img:{A:"jg-006-017",S:"sm-006-030"}},
+ {k:"pk-ponorogo-ultimate",c:"single",n:"Ultimate Single (Ponorogo)",s:"Explore more &amp; chill",m:120,pics:"400+",e:75,f:[FAM,"10–15 foto terbaik sudah diedit dikirim di hari-H"],hot:1,img:{A:"jg-006-018",S:"sm-004-019"}},
+ {k:"pk-ponorogo-combo",c:"single",n:"Combo Single (Foto &amp; Video) (Ponorogo)",s:"Personal &amp; family",m:90,pics:"300+",e:45,f:["Foto &amp; video dengan keluarga &amp; teman","1 video (30 detik – 1 menit)","1 fotografer &amp; 1 videografer"],img:{A:"jg-007-021"}},
+ {k:"pk-ponorogo-pc",c:"couple",n:"Private Couple / Bestie (Ponorogo)",s:"2 graduates",m:60,pics:"200+",e:30,f:["Sesi personal &amp; couple/bestie","Tanpa sesi keluarga"],img:{A:"jg-010-027",S:"jg-010-027"}},
+ {k:"pk-ponorogo-cc",c:"couple",n:"Complete Couple / Bestie (Ponorogo)",s:"2 graduates + keluarga &amp; teman",m:120,pics:"400+",e:30,f:["Sesi personal &amp; couple/bestie",FAM],img:{A:"jg-009-023",S:"jg-009-023"}},
+ {k:"pk-ponorogo-trio",c:"group",n:"Trio Bestie (Ponorogo)",s:"3 graduates",m:90,pics:"200+",e:30,f:["Sesi grup, boleh beberapa shot personal","Tanpa sesi keluarga"],img:{A:"jg-012-042",S:"jg-012-042"}},
+ {k:"pk-ponorogo-tiny",c:"group",n:"Tiny Group (Ponorogo)",s:"4–5 graduates",m:90,pics:"250+",e:30,f:["Hanya sesi grup (tanpa keluarga &amp; personal)"],img:{A:"jg-013-046",S:"jg-013-046"}},
+ {k:"pk-ponorogo-large",c:"group",n:"Large Group (Ponorogo)",s:"6–12 graduates",m:90,pics:"250+",e:30,f:["Hanya sesi grup (tanpa keluarga &amp; personal)","Tambah Rp50.000 per orang di atas 6"],calc:1,img:{A:"jg-013-045",S:"jg-013-045"}},
+ {k:"pk-semarang-best",c:"single",n:"Best Single (Semarang)",s:"Personal &amp; family",m:60,pics:"200+",e:25,f:[FAM],img:{A:"jg-005-016",S:"sm-005-022"}},
+ {k:"pk-semarang-premium",c:"single",n:"Premium Single (Semarang)",s:"Durasi lebih panjang",m:90,pics:"300+",e:45,f:[FAM],img:{A:"jg-006-017",S:"sm-006-030"}},
+ {k:"pk-semarang-ultimate",c:"single",n:"Ultimate Single (Semarang)",s:"Explore more &amp; chill",m:120,pics:"400+",e:75,f:[FAM,"10–15 foto terbaik sudah diedit dikirim di hari-H"],hot:1,img:{A:"jg-006-018",S:"sm-004-019"}},
+ {k:"pk-semarang-pc",c:"couple",n:"Private Couple / Bestie (Semarang)",s:"2 graduates",m:60,pics:"200+",e:30,f:["Sesi personal &amp; couple/bestie","Tanpa sesi keluarga"],img:{A:"jg-010-027",S:"jg-010-027"}},
+ {k:"pk-semarang-cc",c:"couple",n:"Complete Couple / Bestie (Semarang)",s:"2 graduates + keluarga &amp; teman",m:120,pics:"400+",e:30,f:["Sesi personal &amp; couple/bestie",FAM],img:{A:"jg-009-023",S:"jg-009-023"}},
+ {k:"pk-semarang-trio",c:"group",n:"Trio Bestie (Semarang)",s:"3 graduates",m:90,pics:"200+",e:30,f:["Sesi grup, boleh beberapa shot personal","Tanpa sesi keluarga"],img:{A:"jg-012-042",S:"jg-012-042"}},
+ {k:"pk-semarang-tiny",c:"group",n:"Tiny Group (Semarang)",s:"4–5 graduates",m:90,pics:"250+",e:30,f:["Hanya sesi grup (tanpa keluarga &amp; personal)"],img:{A:"jg-013-046",S:"jg-013-046"}},
+ {k:"pk-semarang-large",c:"group",n:"Large Group (Semarang)",s:"6–12 graduates",m:90,pics:"250+",e:30,f:["Hanya sesi grup (tanpa keluarga &amp; personal)","Tambah Rp50.000 per orang di atas 6"],calc:1,img:{A:"jg-013-045",S:"jg-013-045"}},
+ {k:"pk-surabaya-best",c:"single",n:"Best Single (Surabaya)",s:"Personal &amp; family",m:60,pics:"200+",e:25,f:[FAM],img:{A:"jg-005-016",S:"sm-005-022"}},
+ {k:"pk-surabaya-premium",c:"single",n:"Premium Single (Surabaya)",s:"Durasi lebih panjang",m:90,pics:"300+",e:45,f:[FAM],img:{A:"jg-006-017",S:"sm-006-030"}},
+ {k:"pk-surabaya-ultimate",c:"single",n:"Ultimate Single (Surabaya)",s:"Explore more &amp; chill",m:120,pics:"400+",e:75,f:[FAM,"10–15 foto terbaik sudah diedit dikirim di hari-H"],hot:1,img:{A:"jg-006-018",S:"sm-004-019"}},
+ {k:"pk-surabaya-pc",c:"couple",n:"Private Couple / Bestie (Surabaya)",s:"2 graduates",m:60,pics:"200+",e:30,f:["Sesi personal &amp; couple/bestie","Tanpa sesi keluarga"],img:{A:"jg-010-027",S:"jg-010-027"}},
+ {k:"pk-surabaya-cc",c:"couple",n:"Complete Couple / Bestie (Surabaya)",s:"2 graduates + keluarga &amp; teman",m:120,pics:"400+",e:30,f:["Sesi personal &amp; couple/bestie",FAM],img:{A:"jg-009-023",S:"jg-009-023"}},
+ {k:"pk-surabaya-trio",c:"group",n:"Trio Bestie (Surabaya)",s:"3 graduates",m:90,pics:"200+",e:30,f:["Sesi grup, boleh beberapa shot personal","Tanpa sesi keluarga"],img:{A:"jg-012-042",S:"jg-012-042"}},
+ {k:"pk-surabaya-tiny",c:"group",n:"Tiny Group (Surabaya)",s:"4–5 graduates",m:90,pics:"250+",e:30,f:["Hanya sesi grup (tanpa keluarga &amp; personal)"],img:{A:"jg-013-046",S:"jg-013-046"}},
+ {k:"pk-surabaya-large",c:"group",n:"Large Group (Surabaya)",s:"6–12 graduates",m:90,pics:"250+",e:30,f:["Hanya sesi grup (tanpa keluarga &amp; personal)","Tambah Rp50.000 per orang di atas 6"],calc:1,img:{A:"jg-013-045",S:"jg-013-045"}}
+ ];
 /* foto asli tiap jenis paket. Dipakai bila foto dari Sheet kosong atau sama untuk banyak jenis paket. */
-const BPK=Object.fromEntries(PK.map(p=>[p.k,{A:IMG[p.img.A],S:IMG[p.img.S||p.img.A]}]));
 const pType=p=>{const n=String(p.n).toLowerCase(),hit=[["combo"],["large"],["tiny"],["trio"],["complete","cc"],["private","pc"],["ultimate"],["premium"],["best"]].find(([w])=>n.includes(w));return hit?hit[1]||hit[0]:{couple:"pc",group:"trio"}[p.c]||"best"};
+const BPK={};PK.forEach(p=>{const t=pType(p);if(!BPK[t])BPK[t]={A:IMG[p.img.A],S:IMG[p.img.S||p.img.A]}});
 function autoFoto(p){const g=grp(),k=p.img&&(p.img[g]||p.img.A);if(!k||!IMG[k])return true;
  return new Set(PK.filter(x=>x.img&&(x.img[g]||x.img.A)===k).map(pType)).size>1}
 const pFoto=p=>{const g=grp();return autoFoto(p)?BPK[pType(p)][g]||BPK[pType(p)].A:IMG[p.img[g]||p.img.A]};
@@ -434,7 +477,7 @@ function drawPk(){const g=grp(),el=$("#pkGrid");el.innerHTML="";
  $("#pkCount").textContent=list.length+" paket tersedia di "+CITIES[city][0];
  if(!list.length)el.innerHTML='<p class="empty">Belum ada paket di kategori ini.</p>';
  list.forEach((p,i)=>{const base=price(p);const d=document.createElement("div");d.className="pk"+(p.hot?" hot":"");d.style.setProperty("--i",i);d.tabIndex=0;d.setAttribute("role","button");d.setAttribute("aria-label","Detail "+p.n.replace(/&amp;/g,"&"));
-  d.innerHTML='<div class="ph" style="background-image:url('+pFoto(p)+')">'+(p.hot?'<em class="bdg">Terpopuler</em>':"")+'</div><div class="in"><div><small>'+p.s+'</small><h3>'+p.n+'</h3></div><div class="pr"><strong>'+(p.calc?"mulai ":"")+rp(base)+'</strong><span>'+p.m+' menit</span></div><ul><li>Estimasi '+p.pics+' foto di Drive</li><li>'+p.e+' foto diedit</li>'+(p.f[0]?"<li>"+p.f[0]+"</li>":"")+'</ul><span class="btn">Lihat detail</span></div>';
+  d.innerHTML='<div class="ph" style="background-image:url('+pFoto(p)+')">'+(p.hot?'<em class="bdg">Terpopuler</em>':"")+'</div><div class="in"><div><small>'+p.s+'</small><h3>'+p.n+'</h3></div><div class="pr"><strong>'+(p.calc?"mulai ":"")+rp(base)+'</strong><span>'+p.m+' menit</span></div><ul><li>Estimasi '+p.pics+' foto di Drive</li><li>'+p.e+' file edit</li>'+p.f.map(x=>"<li>"+x+"</li>").join("")+'</ul><span class="btn">Lihat detail</span></div>';
   d.onclick=()=>openPk(p);d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPk(p)}};
   d.onpointermove=e=>{if(e.pointerType!=="mouse")return;const r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;d.style.transform="perspective(900px) rotateX("+(-y*5)+"deg) rotateY("+(x*6)+"deg) translateY(-6px)"};
   d.onpointerleave=()=>{d.style.transform=""};
@@ -444,7 +487,7 @@ function closePk(){md.classList.remove("on");document.body.classList.remove("loc
 function openPk(p){const g=grp(),base=price(p);let n=6;
  md.querySelector(".mi").style.backgroundImage="url("+pFoto(p)+")";
  const b=md.querySelector(".mb");
- b.innerHTML='<div><small style="color:var(--mute)">'+p.s+' · '+CITIES[city][0]+'</small><h3>'+p.n+'</h3></div><div class="pr"><strong></strong><span>'+(p.calc?"total untuk ":"")+(p.calc?"<b class=\"t\">6</b> orang":p.m+" menit")+'</span></div><div class="st"><div><b>'+p.m+'</b><span>menit</span></div><div><b>'+p.pics+'</b><span>foto di Drive</span></div><div><b>'+p.e+'</b><span>foto diedit</span></div></div><ul>'+p.f.map(x=>"<li>"+x+"</li>").join("")+'<li>Semua file dikirim lewat Google Drive maksimal H+1</li><li>Unlimited spot dalam durasi</li><li>Tim membantu mengarahkan pose</li></ul>'+(p.calc?'<div class="calc"><label>Peserta: <b class="n">6</b></label><input type="range" min="6" max="12" value="6" aria-label="Jumlah graduates"></div>':"")+'<p class="mn">Booking valid setelah tanggal, jam, lokasi fix dan DP Rp100.000. Pelunasan H-1 atau hari-H.</p><div class="mact"><a class="btn" href="https://eoibookingform.vercel.app/" target="_blank" rel="noopener">Booking</a><button type="button" class="btn ghost ask">Tanya Admin</button></div>';
+ b.innerHTML='<div><small style="color:var(--mute)">'+p.s+' · '+CITIES[city][0]+'</small><h3>'+p.n+'</h3></div><div class="pr"><strong></strong><span>'+(p.calc?"total untuk ":"")+(p.calc?"<b class=\"t\">6</b> orang":p.m+" menit")+'</span></div><div class="st"><div><b>'+p.m+'</b><span>menit</span></div><div><b>'+p.pics+'</b><span>foto di Drive</span></div><div><b>'+p.e+'</b><span>file edit</span></div></div><ul>'+p.f.map(x=>"<li>"+x+"</li>").join("")+'<li>Semua file dikirim lewat Google Drive maksimal H+1</li><li>Unlimited spot dalam durasi</li><li>Tim membantu mengarahkan pose</li></ul>'+(p.calc?'<div class="calc"><label>Peserta: <b class="n">6</b></label><input type="range" min="6" max="12" value="6" aria-label="Jumlah graduates"></div>':"")+'<p class="mn">Booking valid setelah tanggal, jam, lokasi fix dan DP Rp100.000. Pelunasan H-1 atau hari-H.</p><div class="mact"><a class="btn" href="https://eoibookingform.vercel.app/" target="_blank" rel="noopener">Booking</a><button type="button" class="btn ghost ask">Tanya Admin</button></div>';
  const a=b.querySelector(".btn"),pr=b.querySelector("strong");
  const upd=()=>{const price=p.calc?base+(n-6)*50:base;pr.textContent=rp(price);
   a.href="#";a.onclick=e=>{e.preventDefault();closePk();openPop()}};
@@ -605,6 +648,7 @@ nb();{let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;n
 <script>
 (()=>{
 const SYNC="https://script.google.com/macros/s/AKfycbwvSv8mwhcXgkJxR2S0ZnNh4WQFzcsVaN58KSiQfv-f_UtajlDq0h-sMDgFDbp72mhZBg/exec";
+const PK0=PK.map(p=>structuredClone(p));
 const PIN="000000",$$=s=>[...document.querySelectorAll(s)],enc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"),dec=s=>String(s==null?"":s).replace(/&lt;/g,"<").replace(/&amp;/g,"&"),esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 const BASE=new Set(Object.keys(IMG)),BIMG={...IMG},SKIP="#pkGrid,#citySeg,#catSeg,#pkCount,#priceNote,#gal,#gCity,#gCat,#faqBox,#tcBox,#cmq,#md,#bk,#bp,#lb,#bub,.slides,.eg";
 const cand=$$("p,h1,h2,h3,li,a,strong,b,span,em,.btn").filter(e=>!e.closest(SKIP)&&!e.matches("[data-n]")&&(e.matches(".hero h1,.sr")||[...e.childNodes].some(n=>n.nodeType==3&&n.data.trim())));
@@ -616,7 +660,7 @@ const CATO={single:"Single",couple:"Couple & Bestie",group:"Grup"},CITYO={"*":"S
 const ARR={Hero:()=>HS,Galeri:()=>G,Paket:()=>PK,FAQ:()=>FAQ,"S&K":()=>TC};
 const FLD={Hero:[["0","Foto","i",null,"4"]],
 Galeri:[["0","Foto","i",null,"4"],["3","Caption","t"],["1","Kategori","s",CATO],["2","Kota","s",CITYO]],
-Paket:[["n","Nama paket","t"],["s","Deskripsi singkat","t"],["m","Durasi (menit)","n"],["pics","Estimasi foto di Drive","t"],["e","Jumlah foto diedit","n"],["f","Fasilitas (1 baris = 1 poin)","a"],["c","Kategori","s",CATO],["hot","Tandai Terpopuler","c"],["img.A","Foto (Solo/Jogja/Madiun/Ponorogo)","i",null,"pos.A"],["img.S","Foto (Semarang/Surabaya)","i",null,"pos.S"]],
+Paket:[["n","Nama paket","t"],["s","Deskripsi singkat","t"],["m","Durasi (menit)","n"],["pics","Estimasi foto di Drive","t"],["e","Jumlah file edit","n"],["f","Fasilitas (1 baris = 1 poin)","a"],["c","Kategori","s",CATO],["hot","Tandai Terpopuler","c"],["img.A","Foto (Solo/Jogja/Madiun/Ponorogo)","i",null,"pos.A"],["img.S","Foto (Semarang/Surabaya)","i",null,"pos.S"]],
 FAQ:[["0","Pertanyaan","t"],["1","Jawaban","x"]],"S&K":[["0","Judul","t"],["1","Poin (1 baris = 1 poin)","a"]]};
 const RD={Hero:()=>rbHero(),Galeri:()=>drawGal(),Paket:()=>drawPk(),Harga:()=>drawPk(),FAQ:()=>drawFaq(),"S&K":()=>drawFaq()};
 const TTL={Hero:(o,i)=>"Slide "+(i+1),Galeri:o=>o[3],Paket:o=>o.n,FAQ:o=>o[0],"S&K":o=>o[0]};
@@ -675,6 +719,10 @@ const ldPin=()=>{try{return sessionStorage.eg||""}catch(_){return""}};
 /* pastikan foto Drive yang dipakai Hero/Galeri/Paket punya alamat gambar */
 function ensureD(){const add=k=>{if(typeof k=="string"&&/^d-/.test(k)&&!IMG[k])IMG[k]=eDv(k.slice(2))};HS.forEach(x=>add(x[0]));G.forEach(x=>add(x[0]));PK.forEach(p=>Object.values(p.img||{}).forEach(add))}
 /* paket: tab "Paket" di Google Sheet adalah sumber data */
+/* kolom desc di Sheet: "Deskripsi · 60 menit · 200+ foto di Drive · 25 file edit · fasilitas 1 · fasilitas 2" */
+function parseDesc(d){const a=String(d==null?"":d).split(/\s*·\s*/).map(x=>x.trim());if(a.length<4)return null;
+ const m=a[1].match(/^(\d+)\s*menit/i),p=a[2].match(/^(.+?)\s*foto di Drive/i),e=a[3].match(/^(\d+)\s*file edit/i);
+ if(!(m&&p&&e))return null;return{s:a[0],m:+m[1],pics:p[1].trim(),e:+e[1],f:a.slice(4).filter(Boolean)}}
 function applyPaket(items){
  const oldPK=PK.slice(),oA={...P.A},oS={...P.S},A={},S={},list=[],seen=new Set(),k0=Object.keys(IMG)[0];
  items.forEach((it,i)=>{
@@ -682,12 +730,18 @@ function applyPaket(items){
   const p=b?structuredClone(b):{k:"",c:"single",s:"",m:60,pics:"200+",e:25,f:[],img:{A:k0,S:k0}};
   let k=b?b.k:(it.key||"s"+nk.slice(0,14));if(seen.has(k))k=k+"-"+i;seen.add(k);p.k=k;
   p.n=enc(it.name);p.sn=it.name;
+  if(!b){const t=pType(p);p.c=/^(pc|cc)$/.test(t)?"couple":/^(trio|tiny|large)$/.test(t)?"group":"single"}
+  const dsrc=[it.desc,...Object.values(it)].find(v=>typeof v=="string"&&/menit/i.test(v)&&/foto di Drive/i.test(v)),ds=parseDesc(dsrc);
+  if(!ds){const z=PK0.find(x=>nmz(x.n)===nk);if(z&&(!b||!b.f||!b.f.length)){p.s=z.s;p.m=z.m;p.pics=z.pics;p.e=z.e;p.f=z.f.slice();if(z.hot)p.hot=1;if(z.calc)p.calc=1;p.c=z.c}}
+  if(ds){p.s=enc(ds.s);p.m=ds.m;p.pics=ds.pics;p.e=ds.e;p.f=ds.f.map(enc)}
+  else{
   if(it.desc)p.s=enc(it.desc);
   if(it.cat)p.c=it.cat;
   if(it.dur)p.m=it.dur;
   if(it.pics)p.pics=String(it.pics);
   if(it.edit!=null&&it.edit!=="")p.e=it.edit;
-  if(it.fas&&it.fas.length)p.f=it.fas.map(enc);
+  if(it.fas&&it.fas.length)p.f=it.fas.map(enc)}
+  if(it.cat)p.c=it.cat;
   if("hot" in it)p.hot=it.hot?1:0;
   if(it.img){p.img={A:it.img,S:it.img};delete p.pos}
   const pa="pa" in it?it.pa:(b?oA[b.k]:undefined),ps="ps" in it?it.ps:(b?oS[b.k]:undefined);
